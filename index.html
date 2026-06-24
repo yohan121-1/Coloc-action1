@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Coloc'action — L'app qui simplifie la vie des colocations</title>
+<meta name="description" content="Tâches, recettes IA, budget, agenda et messagerie : tout votre foyer dans une seule app." />
+<link rel="icon" href="logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+        display: ['Fraunces', 'serif'],
+      },
+      colors: {
+        background: '#FFF8F3',
+        foreground: '#2A1F1A',
+        card: '#FFFFFF',
+        muted: '#F5EDE5',
+        mutedfg: '#7A6A60',
+        border: '#EADFD3',
+        primary: '#E85D45',
+        primaryfg: '#FFFFFF',
+        accent: '#5CBDB9',
+      },
+      boxShadow: {
+        soft: '0 20px 50px -20px rgba(232, 93, 69, 0.35)',
+        card: '0 4px 20px -8px rgba(42, 31, 26, 0.1)',
+      },
+    },
+  },
+};
+</script>
+<style>
+  body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background:#FFF8F3; color:#2A1F1A; }
+  .font-display { font-family: 'Fraunces', serif; }
+  .bg-gradient-hero { background: linear-gradient(135deg, #FFF8F3 0%, #FFE8DC 50%, #FFD9C4 100%); }
+  .bg-gradient-warm { background: linear-gradient(135deg, #E85D45 0%, #F4A261 100%); }
+  .text-gradient { background: linear-gradient(135deg, #E85D45, #F4A261); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-15px)} }
+  .animate-float { animation: float 5s ease-in-out infinite; }
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+  .animate-marquee { animation: marquee 30s linear infinite; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+  .fade-up { animation: fadeUp .8s ease-out both; }
+  .hover-lift { transition: transform .3s ease, box-shadow .3s ease; }
+  .hover-lift:hover { transform: translateY(-6px); }
+  html { scroll-behavior: smooth; }
+</style>
+</head>
+<body class="overflow-x-hidden">
+
+<header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-background/70 border-b border-border/50">
+  <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2">
+      <img src="bon_logo.png" alt="Coloc'action logo" width="36" height="36" class="w-auto h-32" />
+      <span class="font-display text-xl font-bold"></span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-mutedfg">
+      <a href="#features" class="hover:text-foreground transition-colors">Fonctionnalités</a>
+      <a href="#preview" class="hover:text-foreground transition-colors">Aperçu</a>
+      <a href="#cta" class="hover:text-foreground transition-colors">Essayer</a>
+    </nav>
+    <a href="https://land-trust-62792607.figma.site/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:scale-105 transition-transform shadow-soft">
+      Ouvrir l'app <i data-lucide="arrow-right" class="w-4 h-4"></i>
+    </a>
+  </div>
+</header>
+
+<section class="relative pt-32 pb-20 md:pt-44 md:pb-32 bg-gradient-hero">
+  <div class="absolute inset-0 pointer-events-none">
+    <div class="absolute top-20 left-10 w-72 h-72 rounded-full bg-primary/20 blur-3xl"></div>
+    <div class="absolute bottom-10 right-10 w-96 h-96 rounded-full bg-accent/20 blur-3xl"></div>
+  </div>
+  <div class="relative max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 items-center">
+    <div>
+      <div class="fade-up inline-flex items-center gap-2 bg-white border border-border rounded-full px-4 py-2 text-sm font-medium mb-6 shadow-card">
+        <i data-lucide="sparkles" class="w-4 h-4 text-primary"></i>
+        Tout votre foyer, dans une seule app
+      </div>
+      <h1 class="fade-up text-5xl md:text-7xl font-bold leading-[1.05] mb-6" style="animation-delay:.1s">
+        La vie en coloc, <span class="text-gradient italic font-display">enfin</span> simple.
+      </h1>
+      <p class="fade-up text-lg md:text-xl text-mutedfg mb-8 max-w-xl" style="animation-delay:.2s">
+        Tâches, recettes IA, budget, agenda et messagerie. Coloc'action rassemble tout ce dont votre colocation a besoin pour s'organiser sans prise de tête.
+      </p>
+      <div class="fade-up flex flex-wrap gap-4" style="animation-delay:.3s">
+        <a href="https://land-trust-62792607.figma.site/" target="_blank" rel="noopener" class="group inline-flex items-center gap-2 bg-primary text-white px-7 py-4 rounded-full font-semibold shadow-soft hover:scale-105 transition-transform">
+          Lancer l'application
+          <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </a>
+        <a href="#features" class="inline-flex items-center gap-2 bg-white border border-border px-7 py-4 rounded-full font-semibold hover:bg-muted transition-colors">
+          Découvrir
+        </a>
+      </div>
+      <div class="fade-up mt-10 flex items-center gap-4 text-sm text-mutedfg" style="animation-delay:.5s">
+        <div class="flex -space-x-2">
+          <div class="w-8 h-8 rounded-full border-2 border-background" style="background:#FF8A65"></div>
+          <div class="w-8 h-8 rounded-full border-2 border-background" style="background:#5CBDB9"></div>
+          <div class="w-8 h-8 rounded-full border-2 border-background" style="background:#A78BFA"></div>
+          <div class="w-8 h-8 rounded-full border-2 border-background" style="background:#FBBF24"></div>
+        </div>
+        <span>Conçu pour les colocs modernes</span>
+      </div>
+    </div>
+
+    <div class="relative flex justify-center">
+      <div class="animate-float relative">
+        <div class="absolute -inset-8 bg-gradient-warm rounded-[3rem] blur-3xl opacity-40"></div>
+        <div class="relative w-[280px] h-[580px] bg-white rounded-[3rem] border-8 border-foreground/90 shadow-soft overflow-hidden">
+          <div class="h-full p-6 flex flex-col" style="background:linear-gradient(to bottom,#FFF1E6,#FFE4E1)">
+            <div class="pt-4">
+              <h3 class="font-display text-2xl font-bold">Cuisine IA</h3>
+              <p class="text-xs text-mutedfg">110 recettes disponibles</p>
+            </div>
+            <div class="mt-4 flex flex-wrap gap-1.5">
+              <span class="text-[10px] bg-white px-2 py-1 rounded-full border border-border">+ Tomates</span>
+              <span class="text-[10px] bg-white px-2 py-1 rounded-full border border-border">+ Ail</span>
+              <span class="text-[10px] bg-white px-2 py-1 rounded-full border border-border">+ Œufs</span>
+              <span class="text-[10px] bg-white px-2 py-1 rounded-full border border-border">+ Poulet</span>
+              <span class="text-[10px] bg-white px-2 py-1 rounded-full border border-border">+ Pâtes</span>
+            </div>
+            <button class="mt-3 bg-primary/10 text-primary text-sm font-medium py-3 rounded-2xl flex items-center justify-center gap-1.5">
+              <i data-lucide="sparkles" class="w-4 h-4"></i> Générer une recette
+            </button>
+            <div class="mt-4 space-y-2 flex-1">
+              <div class="bg-white p-2.5 rounded-xl flex items-center gap-2.5 shadow-sm"><div class="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center text-base">🍝</div><div class="flex-1 min-w-0"><div class="text-xs font-semibold truncate">Pâtes carbonara</div><div class="text-[10px] text-mutedfg">20 min</div></div><span class="text-[9px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">Facile</span></div>
+              <div class="bg-white p-2.5 rounded-xl flex items-center gap-2.5 shadow-sm"><div class="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center text-base">🧄</div><div class="flex-1 min-w-0"><div class="text-xs font-semibold truncate">Pâtes aglio e olio</div><div class="text-[10px] text-mutedfg">15 min</div></div><span class="text-[9px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">Facile</span></div>
+              <div class="bg-white p-2.5 rounded-xl flex items-center gap-2.5 shadow-sm"><div class="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center text-base">🍲</div><div class="flex-1 min-w-0"><div class="text-xs font-semibold truncate">Lasagnes bolognaise</div><div class="text-[10px] text-mutedfg">80 min</div></div><span class="text-[9px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">Facile</span></div>
+              <div class="bg-white p-2.5 rounded-xl flex items-center gap-2.5 shadow-sm"><div class="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center text-base">🌿</div><div class="flex-1 min-w-0"><div class="text-xs font-semibold truncate">Tagliatelles pesto</div><div class="text-[10px] text-mutedfg">15 min</div></div><span class="text-[9px] bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full">Facile</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="py-24 md:py-32">
+  <div class="max-w-7xl mx-auto px-6">
+    <div class="text-center max-w-2xl mx-auto mb-16">
+      <span class="text-sm font-semibold text-primary uppercase tracking-wider">Fonctionnalités</span>
+      <h2 class="text-4xl md:text-5xl font-bold mt-3 mb-4">Cinq outils, <span class="text-gradient italic font-display">un seul</span> foyer</h2>
+      <p class="text-mutedfg text-lg">Tout ce dont une colocation a besoin pour s'organiser, sans jongler entre dix applis.</p>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="features-grid"></div>
+  </div>
+</section>
+
+<section id="preview" class="py-24 bg-muted/40 overflow-hidden">
+  <div class="max-w-7xl mx-auto px-6 text-center mb-12">
+    <h2 class="text-4xl md:text-5xl font-bold mb-4">Pensée pour le <span class="text-gradient italic font-display">quotidien</span></h2>
+    <p class="text-mutedfg text-lg">Une interface chaleureuse, claire, et qui fait gagner du temps.</p>
+  </div>
+  <div class="relative">
+    <div class="animate-marquee flex gap-6 w-max" id="preview-track"></div>
+  </div>
+</section>
+
+<section id="cta" class="py-24 md:py-32">
+  <div class="max-w-5xl mx-auto px-6">
+    <div class="relative bg-gradient-warm rounded-[2.5rem] p-12 md:p-20 text-center text-white overflow-hidden shadow-soft">
+      <div class="absolute -top-20 -left-20 w-80 h-80 bg-white/20 rounded-full blur-3xl"></div>
+      <div class="absolute -bottom-20 -right-20 w-80 h-80 bg-white/20 rounded-full blur-3xl"></div>
+      <div class="relative">
+        <i data-lucide="heart" class="w-12 h-12 mx-auto mb-6 fill-white"></i>
+        <h2 class="text-4xl md:text-6xl font-bold mb-6">Et si votre foyer respirait&nbsp;?</h2>
+        <p class="text-lg md:text-xl text-white/90 max-w-xl mx-auto mb-10">Rejoignez les colocs qui ont simplifié leur quotidien avec Coloc'action.</p>
+        <a href="https://land-trust-62792607.figma.site/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-white text-primary px-8 py-4 rounded-full font-bold text-lg hover:scale-105 transition-transform shadow-xl">
+          Ouvrir l'application <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="border-t border-border py-10">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-mutedfg">
+    <div class="flex items-center gap-2">
+      <img src="bon_logo.png" alt="Coloc'action" width="28" height="28" class="w-auto h-32" />
+      <span class="font-display font-bold text-foreground"></span>
+      <span>© 2026</span>
+    </div>
+    <p>Fait pour les jeunes.</p>
+  </div>
+</footer>
+
+<script>
+const features = [
+  { icon:'check-square', title:'Tâches partagées', desc:"Répartissez les corvées sans prise de tête. Chacun voit ce qu'il a à faire.", color:'from-orange-300 to-rose-300' },
+  { icon:'chef-hat', title:'Cuisine IA', desc:'110+ recettes, ou générez-en une avec ce qui reste dans le frigo.', color:'from-amber-200 to-orange-300' },
+  { icon:'wallet', title:'Budget familial', desc:'Suivez revenus, dépenses et épargne avec des graphiques clairs.', color:'from-emerald-200 to-teal-300' },
+  { icon:'calendar-days', title:'Agenda commun', desc:'Tous les événements du foyer au même endroit.', color:'from-violet-200 to-purple-300' },
+  { icon:'message-circle', title:'Messagerie', desc:'Discussions amis, voisins. Restez connectés.', color:'from-pink-200 to-rose-300' },
+];
+document.getElementById('features-grid').innerHTML = features.map(f => `
+  <div class="hover-lift group bg-white border border-border rounded-3xl p-7 shadow-card">
+    <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${f.color} flex items-center justify-center mb-5 group-hover:scale-110 group-hover:rotate-6 transition-transform">
+      <i data-lucide="${f.icon}" class="w-7 h-7 text-white"></i>
+    </div>
+    <h3 class="text-xl font-bold mb-2">${f.title}</h3>
+    <p class="text-mutedfg">${f.desc}</p>
+  </div>
+`).join('') + `
+  <a href="https://land-trust-62792607.figma.site/" target="_blank" rel="noopener" class="hover-lift bg-gradient-warm rounded-3xl p-7 text-white flex flex-col justify-between min-h-[220px] shadow-soft">
+    <i data-lucide="heart" class="w-10 h-10 fill-white"></i>
+    <div>
+      <h3 class="text-xl font-bold mb-2">Prêt à essayer ?</h3>
+      <p class="text-white/90 flex items-center gap-2 text-sm font-medium">Ouvrir Foyer <i data-lucide="arrow-right" class="w-4 h-4"></i></p>
+    </div>
+  </a>
+`;
+
+const cards = [
+  { title:'Tâches', color:'from-orange-200 to-rose-300', icon:'check-square', items:['Faire les courses','Aspirateur salon','Acheter pain bio'] },
+  { title:'Budget Juin', color:'from-emerald-200 to-teal-300', icon:'wallet', items:['Revenus  3000 €','Dépenses  1113 €','Épargne  1887 €'] },
+  { title:'Agenda', color:'from-violet-200 to-purple-300', icon:'calendar-days', items:['25 Dîner commun','27 Yoga','1 Loyer'] },
+  { title:'Messages', color:'from-pink-200 to-rose-300', icon:'message-circle', items:['Pierre A. 🏠','Sophie M.','Voisins'] },
+];
+const cardHtml = c => `
+  <div class="w-72 bg-white rounded-3xl p-6 shadow-card border border-border shrink-0">
+    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${c.color} flex items-center justify-center mb-4">
+      <i data-lucide="${c.icon}" class="w-6 h-6 text-white"></i>
+    </div>
+    <h3 class="font-bold text-lg mb-3">${c.title}</h3>
+    <ul class="space-y-2">${c.items.map(i=>`<li class="text-sm bg-muted/60 rounded-xl px-3 py-2">${i}</li>`).join('')}</ul>
+  </div>`;
+document.getElementById('preview-track').innerHTML = [...cards,...cards].map(cardHtml).join('');
+
+lucide.createIcons();
+</script>
+</body>
+</html>
